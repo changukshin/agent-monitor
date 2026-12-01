@@ -1,5 +1,28 @@
 # Installed Windows v0.1.0 candidate validation
 
+
+## Final merged-source candidate acceptance — 2026-12-02
+
+**Publication: NO-GO.** Distribution verification passed. Clean-profile installed-product acceptance remains blocked. This section supersedes the earlier candidate designation below.
+
+[Main push CI run 45987842443](https://github.com/changukshin/agent-monitor/actions/runs/45987842443) checked out `2ef97d5c9b009b2ec1b40844bd84101b78ae94d1`. Windows and Ubuntu each passed 38 tests under `cargo test --workspace --locked --all-targets` and the locked release build. The Windows job also passed the per-user setup and preservation regression.
+
+The [Windows artifact 15192940494](https://github.com/changukshin/agent-monitor/actions/runs/45987842443/artifacts/15192940494) supplied the distribution ZIP and its checksum file. The downloaded ZIP passed its internal CRC checks. SHA-256 over the ZIP matched the checksum file. Hashes independently computed over both archived executables matched build.json. The manifest identifies version 0.1.0, the exact main push SHA above, x86_64-pc-windows-msvc, rustc 1.100.0 (0ef1bc386) and LLVM 23.1.5.
+
+| Verified file | SHA-256 |
+| --- | --- |
+| agent-monitor-0.1.0-windows-x64.zip (818,247 bytes) | `6584a34266440357b039568d860bd3f16a3a3ddad4be6b8d793fac6b17e27442` |
+| agent-monitor-collector.exe | `240ba0195c9bc680e36ecb4b7ba6d02cd2ed558f57a6c7267d22ca74bd84e467` |
+| agent-monitor-dashboard.exe | `6cbc91d7467ce728cc8ad7fa82a47c42ee4e12250d9dddafc69055b41dd54a63` |
+
+Both the ZIP and checksum were copied to a source-SHA-specific directory under the validation operator's local application data, outside CI and the checkout. Both retained files were read back and compared byte-for-byte with the downloads.
+
+**Clean-profile trial: NOT RUN.** On the validation PC the only interactive Windows logon was the previously tested desktop. The only other non-system profile directories were two unloaded Codex sandbox profiles. No separate interactive standard-user profile with authorized Codex access was available. The outstanding prerequisite is a maintainer-prepared desktop meeting those conditions and with no prior AgentMonitor.Dashboard notification history.
+
+There are no target-profile results for installation or shortcut target/arguments/AUMID, initial or subsequent notification setting, fallback execution, visible Input needed or Turn completed banners, input clearance, continued dashboard and TUI activity, or removal and configuration preservation. No diagnostic toast, history reset or policy change was performed. Historical screenshots below belong to the pre-merge candidate. Keep the verified merged-source ZIP for the outstanding trial.
+
+## Historical pre-merge candidate evidence
+
 **Publication recommendation: NO-GO pending the clean-profile trial or explicit maintainer acceptance of the gap.** Both required banner types appeared on the target desktop. The decision applies to the immutable candidate below. Publication requires separate approval.
 
 ## Artifact and build
